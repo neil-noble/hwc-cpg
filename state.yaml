@@ -1,6 +1,6 @@
 ﻿project: Healthwatch Clinics online Clinical Practice Guidelines (Crown Prince)
 started: 2026-12-18
-phase: built_and_verified_locally   # next: Neil approves publish + password, then Pages + Wix embed
+phase: live_on_pages   # LIVE 2026-12-18 https://neil-noble.github.io/hwc-cpg/ (public repo neil-noble/hwc-cpg, main /docs); next: Neil adds Wix page + embed
 purpose: SharePoint-style password-gated web portal for site medics; one guideline page per medication (40), plus 67 clinical guidelines, 9 SASAs, SOP, 12 forms
 host_target: Wix www.emergencyservicesaustralia.com.au (HTML embed of GitHub Pages docs/) - page slug TBD
 sources:
@@ -31,7 +31,7 @@ verified_2026_12_18:
   - local http preview, 120 routes render w/o errors, all images resolve, encrypted PDF download decrypts byte-identical
   - desktop 1366 + phone 390 screenshots reviewed
 open:
-  - Neil: approve publish (new PUBLIC repo with encrypted docs only, like Doc Control/MSMS) + choose password + Wix page slug
+  - Neil: create Wix page + HTML embed (slug not chosen yet); then verify inside the Wix frame (height, downloads in Wix sandbox)
   - Wix: HTML embed iframe height + test downloads inside Wix sandbox (allow-downloads unknown)
   - send output/CPG source issues.xlsx to HWC (poisonpermits@healthwatchclinics.com.au)
   - CPG lists M038 Glucose 50% in TOC but no monograph; M021 Lignocaine has no dosage section (shown as consult HWC)
