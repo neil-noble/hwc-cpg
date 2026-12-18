@@ -380,7 +380,7 @@ function render() {
   document.querySelectorAll('.nav a').forEach(a => a.getAttribute('href') === sect ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('.nav').classList.remove('open');
   $('.main').scrollTop = 0;
-  const t = $('#page h1'); document.title = (t ? t.textContent + ' – ' : '') + 'Crown Prince Clinical Practice Guidelines';
+  const t = $('#page h1'); document.title = (t ? t.textContent + ' – ' : '') + 'NMG Crown Prince Operations – Clinical Practice Guidelines';
   const hq = $('#homeq'); if (hq) hq.addEventListener('keydown', e => { if (e.key === 'Enter' && hq.value.trim()) location.hash = '#/search?q=' + encodeURIComponent(hq.value.trim()); });
 }
 
@@ -406,11 +406,12 @@ let tt; function toast(m) { let el = $('.toast'); if (!el) { el = document.creat
 /* ---------- boot ---------- */
 document.body.innerHTML = `<div class="shell">
   <header class="suite"><button class="waffle" aria-label="Open navigation" id="menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">${[0, 7, 14].map(y => [0, 7, 14].map(x => `<rect x="${x}" y="${y}" width="4" height="4" fill="currentColor"/>`).join('')).join('')}</svg></button>
-    <a class="brand" href="#/"><b>Crown Prince Medical</b><span>Clinical Practice Guidelines</span></a>
+    <a class="brand" href="#/"><b>NMG Crown Prince Operations</b><span>Clinical Practice Guidelines</span></a>
     <form class="search" role="search" id="sf">${ICON_SEARCH}<input id="q" type="search" placeholder="Search this site" aria-label="Search this site"></form>
     <button class="lock" id="lock" title="Lock the site on this device">Lock</button></header>
+  <div class="scope" role="note">Medics are only authorised to administer medications per these guidelines. Medics are only authorised to perform procedures for which they have received formal training, and have been assessed and deemed competent. Do not practice outside of the scope of these guidelines or clinical scope for your qualification. Certificate IV medics &amp; registered nurses are <strong>NOT</strong> authorised to insert IV/IO cannulae unless they have the accredited competency to do so.</div>
   <div class="body">
-    <nav class="nav" aria-label="Site"><div class="site"><div class="mark">Rx</div><b>Health Watch Clinics CPG</b><small>Crown Prince · Poison Permit #28657</small></div>
+    <nav class="nav" aria-label="Site"><div class="site"><img class="hwlogo" src="${D.images['image1.jpg']}" alt="Health Watch Clinics"><b>Clinical Practice Guidelines</b><small>Crown Prince · Poison Permit #28657</small></div>
       ${NAV.map(([h, t, n]) => `<a href="${h}">${t}${n ? `<span class="n">${n}</span>` : ''}</a>`).join('')}
       <h6>Source documents</h6><a href="#/documents">CPG 2026 · SASAs 2026–27</a></nav>
     <main class="main" id="main"><div class="page" id="page"></div>
