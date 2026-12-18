@@ -1,4 +1,4 @@
-project: Healthwatch Clinics online Clinical Practice Guidelines (Crown Prince)
+﻿project: Healthwatch Clinics online Clinical Practice Guidelines (Crown Prince)
 started: 2026-12-18
 phase: built_and_verified_locally   # next: Neil approves publish + password, then Pages + Wix embed
 purpose: SharePoint-style password-gated web portal for site medics; one guideline page per medication (40), plus 67 clinical guidelines, 9 SASAs, SOP, 12 forms
@@ -17,7 +17,7 @@ pipeline:
   - node tools/build.js                       # -> docs/index.html (loader + gzip/AES-256-GCM PBKDF2 310k) + docs/f/<sha16>.bin per file
   - python tools/issues_xlsx.py               # -> output/CPG source issues.xlsx
 security:
-  password_file: private/password.txt (temporary Medic-xxxx; Neil to choose final; SEPARATE from NMG team password - different audience: Ozland medics)
+  password_file: private/password.txt (set by Neil 2026-12-18; SEPARATE from NMG team password)
   why_gated: CPG holds HWC doctors' personal on-call mobiles + clinical dosing; Privacy Act / third-party content
   loader_key: window.__HWKEY (non-extractable CryptoKey) reused by app to decrypt downloads
 decisions:
