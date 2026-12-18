@@ -27,7 +27,11 @@ for where, code, said, why in d['issues']:
     clinical = 'High' if code.startswith('M') and 'not in the CPG' not in why and sugg and not sugg.startswith(code) else ('Medium' if code.startswith('M') else 'Low')
     if code in ('M003', 'M013'):
         clinical = 'Low'  # spelling variant only (Amioderone / Frusemide)
-    rows.append([where, code, said_name, why, sugg, clinical])
+    status = 'Open: Health Watch Clinics to correct the CPG'
+    if why.startswith('CORRECTED ONLINE'):
+        status = 'Corrected on the website 18 Dec 2026 (approved by Neil Noble). Still wrong in the CPG: Health Watch Clinics to correct'
+        why = f'{code} is "{names[code]}" in the CPG' if code in names else why
+    rows.append([where, code, said_name, why, sugg, clinical, status])
 
 order = {'High': 0, 'Medium': 1, 'Low': 2}
 rows.sort(key=lambda r: (order[r[5]], r[0]))
@@ -41,9 +45,9 @@ ws['A1'].font = Font(name='Aptos', size=14, bold=True, color=navy)
 ws['A2'] = ('Each row is a place where the CPG names a medication (M) or guideline (C) code that is out of date or points to a different item. '
             'The online version shows these as plain text (no link) so medics are not sent to the wrong page. Please ask Health Watch Clinics to correct the CPG.')
 ws['A2'].alignment = Alignment(wrap_text=True, vertical='top')
-ws.merge_cells('A2:F2')
+ws.merge_cells('A2:G2')
 ws.row_dimensions[2].height = 48
-hdr = ['Where in the CPG', 'Code used', 'Text after the code', 'Problem', 'Likely correct reference', 'Clinical risk']
+hdr = ['Where in the CPG', 'Code used', 'Text after the code', 'Problem', 'Likely correct reference', 'Clinical risk', 'Status']
 ws.append([])
 ws.append(hdr)
 thin = Side(style='thin', color='DBDBD3')
@@ -59,10 +63,12 @@ for r in rows:
         c.alignment = Alignment(wrap_text=True, vertical='top')
         c.border = Border(top=thin, bottom=thin, left=thin, right=thin)
     ws.cell(ws.max_row, 6).fill = PatternFill('solid', fgColor=fills[r[5]])
-for col, w in zip('ABCDEF', (34, 11, 36, 38, 36, 12)):
+    if r[6].startswith('Corrected'):
+        ws.cell(ws.max_row, 7).fill = PatternFill('solid', fgColor='E5F1EA')
+for col, w in zip('ABCDEFG', (34, 11, 36, 38, 36, 12, 40)):
     ws.column_dimensions[col].width = w
 ws.freeze_panes = 'A5'
-ws.auto_filter.ref = f'A4:F{ws.max_row}'
+ws.auto_filter.ref = f'A4:G{ws.max_row}'
 ws.sheet_view.view = 'normal'
 ws.page_setup.orientation = 'landscape'
 ws.page_setup.fitToWidth = 1
