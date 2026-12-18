@@ -22,7 +22,8 @@ security:
   loader_key: window.__HWKEY (non-extractable CryptoKey) reused by app to decrypt downloads
 decisions:
   - NMG style guide palette (navy 083045, gold 927128/B19045, sand F1DCAA, cool grey DBDBD3, charcoal 333334) + Aptos
-  - HWC logo NOT used as site brand (portal = Crown Prince Medical; HWC credited as source)
+  - header "NMG Crown Prince Operations"; HWC logo (CPG image1.jpg) in left nav in place of Rx box (Neil 2026-12-18)
+  - red scope-of-practice banner under the header on every page, Neil's wording verbatim (Cert IV + RNs NOT authorised for IV/IO without accredited competency); also prints
   - authority band quotes CPG Section 2 rules verbatim; SASA band shows SASA dose + approved circumstances (SASA says on-call doctor must still be notified)
   - xrefs link only when code AND name agree; mismatches left as plain text and logged (30 rows; HIGH: C100 uses M004 (Amoxicillin) for Aspirin=M005; M038 for Ipratropium=M039)
   - mobile: dose panel first; sticky dose panel capped to viewport on desktop
