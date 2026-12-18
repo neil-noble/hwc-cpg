@@ -412,7 +412,7 @@ document.body.innerHTML = `<div class="shell">
     <button class="lock" id="lock" title="Lock the site on this device">Lock</button></header>
   <div class="scope" role="note">Medics are only authorised to administer medications per these guidelines. Medics are only authorised to perform procedures for which they have received formal training, and have been assessed and deemed competent. Do not practice outside of the scope of these guidelines or clinical scope for your qualification. Certificate IV medics &amp; registered nurses are <strong>NOT</strong> authorised to insert IV/IO cannulae unless they have the accredited competency to do so.</div>
   <div class="body">
-    <nav class="nav" aria-label="Site"><div class="site"><img class="hwlogo" src="${D.images['image1.jpg']}" alt="Health Watch Clinics"><b>Clinical Practice Guidelines</b><small>Crown Prince · Poison Permit #28657</small></div>
+    <nav class="nav" aria-label="Site"><div class="site"><img class="hwlogo" src="${D.images['hw-logo.png']}" alt="Health Watch Clinics"><b>Clinical Practice Guidelines</b><small>Crown Prince · Poison Permit #28657</small></div>
       ${NAV.map(([h, t, n]) => `<a href="${h}">${t}${n ? `<span class="n">${n}</span>` : ''}</a>`).join('')}
       <h6>Source documents</h6><a href="#/documents">CPG 2026 · SASAs 2026–27</a></nav>
     <main class="main" id="main"><div class="page" id="page"></div>
