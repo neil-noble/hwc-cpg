@@ -197,6 +197,9 @@ h4{font-size:14.5px;font-weight:600;margin:14px 0 4px}
 .doc figure{margin:14px 0}
 .doc figure img{max-width:100%;height:auto;border:1px solid var(--grey-2);border-radius:4px}
 .warnico{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--consult-bg);color:var(--consult);font-weight:700;font-size:12px;vertical-align:-4px;margin-right:4px}
+.doc li.fixed{background:var(--sand-2);margin-left:-6px;padding-left:6px;border-radius:3px}
+.fixmark{color:var(--gold);font-weight:700;margin-left:2px}
+.fixnote{font-size:13px;color:var(--ink-2);border-top:1px solid var(--grey);padding-top:10px;margin-top:18px!important}
 .xref{color:var(--navy-3);font-weight:600;text-decoration:none;border-bottom:1px solid #b9cbd5}
 .xref:hover{border-bottom-color:var(--navy-3)}
 .catlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}

@@ -170,6 +170,37 @@ for title, body in sections:
 # drop TOC / cover sections from admin
 admin = [a for a in admin if a['title'] not in ('TABLE OF CONTENTS',)]
 
+# ---- corrections to the source CPG, each approved by Neil (the ONLY permitted content changes)
+# (guideline code, wrong text, corrected text, approved)
+CORRECTIONS = [
+    ('C100', 'M004 – Acetylsalicylic Acid', 'M005 – Acetylsalicylic Acid', 'Neil Noble 2026-12-18'),
+]
+applied = []
+
+
+def _fix(blocks, old, new):
+    n = 0
+    for b in blocks:
+        if b['t'] == 'p' and old in b['text']:
+            b['text'] = b['text'].replace(old, new)
+            b['fixed'] = 1
+            n += 1
+        elif b['t'] == 'table':
+            for row in b['rows']:
+                for c in row:
+                    n += _fix(c, old, new)
+    return n
+
+
+for code, old, new, who in CORRECTIONS:
+    g = next(x for x in guides if x['code'] == code)
+    n = _fix(g['blocks'], old, new)
+    if n == 0:
+        raise SystemExit(f'correction not found in {code}: {old!r}')  # source changed: re-check before publishing
+    g.setdefault('corrections', []).append({'old': old, 'new': new, 'who': who})
+    applied.append((f"{code} {g['title']}", old.split()[0], ' '.join(old.split()[2:]), f"CORRECTED ONLINE to {new} ({who}); still wrong in the source CPG"))
+print('corrections applied', len(applied))
+
 # ---- schedules from Form text
 for md in meds:
     forms = ' '.join(md['mono'].get('Form', []))
@@ -233,7 +264,7 @@ for where, text in [(m['code'] + ' ' + m['name'], ' '.join(sum(m['mono'].values(
             issues.append((where, code, said, 'Code not in the CPG'))
         elif fw(real) not in said.lower() and fw(said) not in real.lower():
             issues.append((where, code, said, f'{code} is "{real}" in the CPG'))
-issues = sorted(set(issues))
+issues = sorted(set(issues)) + applied
 print('source issues', len(issues))
 
 # ---- SASAs

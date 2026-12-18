@@ -47,7 +47,7 @@ function blocks(bs) {
       if (list === null) { h += '<ul>'; list = 0; }
       while (list < b.lvl) { h += '<ul>'; list++; }
       while (list > b.lvl) { h += '</ul>'; list--; }
-      h += `<li>${b.b ? '<strong>' + txt(b.text) + '</strong>' : txt(b.text)}</li>`;
+      h += `<li${b.fixed ? ' class="fixed"' : ''}>${b.b ? '<strong>' + txt(b.text) + '</strong>' : txt(b.text)}${b.fixed ? '<sup class="fixmark" title="Corrected from the source CPG – see note at the end of this page">*</sup>' : ''}</li>`;
       continue;
     }
     close();
@@ -272,7 +272,8 @@ function pageGuide(code) {
   <div class="medhead"><div class="mcode">${g.code}</div><div><h1>${esc(g.title)}</h1>
   ${g.meds.length ? `<div class="tags" style="margin-top:6px">${g.meds.map(c => `<a class="tag S4" style="text-decoration:none" href="#/med/${c}">${c} ${esc(medBy[c].name)}</a>`).join('')}</div>` : ''}</div>
   <div class="acts"><button class="btn" data-act="print">Print</button></div></div>
-  <article class="doc">${blocks(g.blocks)}</article>
+  <article class="doc">${blocks(g.blocks)}
+  ${(g.corrections || []).map(c => `<p class="fixnote">* Corrected reference: the source CPG reads “${esc(c.old)}”, but ${esc(c.old.split(' ')[0])} is ${esc((medBy[c.old.split(' ')[0]] || {}).name || 'a different item')} in the CPG. Shown here as “${txt(c.new)}” (approved by ${esc(c.who.replace(/ \d{4}-\d\d-\d\d$/, ''))}, ${esc(c.who.match(/\d{4}-\d\d-\d\d/)[0])}). The source CPG still needs correcting by Health Watch Clinics.</p>`).join('')}</article>
   <div class="toolbar no-print" style="margin-top:16px">${prev ? `<a class="btn" href="#/cg/${prev.code}">‹ ${prev.code} ${esc(prev.title)}</a>` : ''}<span style="flex:1"></span>${next ? `<a class="btn" href="#/cg/${next.code}">${next.code} ${esc(next.title)} ›</a>` : ''}</div>
   <p class="src">Source: Health Watch Clinics Clinical Practice Guidelines 2026, ${g.code}. Codes shown as plain text are references the CPG itself has not updated; search for the condition by name.</p>`;
 }
