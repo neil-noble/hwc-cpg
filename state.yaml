@@ -1,0 +1,38 @@
+project: Healthwatch Clinics online Clinical Practice Guidelines (Crown Prince)
+started: 2026-12-18
+phase: built_and_verified_locally   # next: Neil approves publish + password, then Pages + Wix embed
+purpose: SharePoint-style password-gated web portal for site medics; one guideline page per medication (40), plus 67 clinical guidelines, 9 SASAs, SOP, 12 forms
+host_target: Wix www.emergencyservicesaustralia.com.au (HTML embed of GitHub Pages docs/) - page slug TBD
+sources:
+  folder: "P:\\20_Medical and Emergency Response\\01_Medical\\02_Poisons Permit\\02_Healthwatch Clinics"
+  local_copy: source/ (gitignored, robocopy /E)
+  cpg: source/SASA/HWC_CPG_2026_New Murchison Gold.docx  # nested tables + content controls: use tools/extract_raw.py (lxml), NOT python-docx cell.text (drops nested-table text)
+  sasa: source/SASA/SASA 2026-27/*.pdf (9; pypdf puts a space before fi/fl/ff ligatures - glued in parse)
+  sop: source/SOP - Remote Mine Site .docx (30 Aug 2026)
+  forms: source/Original documents only/*.docx (12 blank NMG/Ozland forms, Poison Permit #28657)
+pipeline:
+  - python tools/extract_raw.py "<cpg docx>"   # -> work/cpg_raw.txt + work/media
+  - python tools/parse_cpg.py                 # -> private/cpg.json (meds, guides, admin, sasas, glossary, sop, files, issues)
+  - python tools/prep_media.py                # -> private/img
+  - node tools/build.js                       # -> docs/index.html (loader + gzip/AES-256-GCM PBKDF2 310k) + docs/f/<sha16>.bin per file
+  - python tools/issues_xlsx.py               # -> output/CPG source issues.xlsx
+security:
+  password_file: private/password.txt (temporary Medic-xxxx; Neil to choose final; SEPARATE from NMG team password - different audience: Ozland medics)
+  why_gated: CPG holds HWC doctors' personal on-call mobiles + clinical dosing; Privacy Act / third-party content
+  loader_key: window.__HWKEY (non-extractable CryptoKey) reused by app to decrypt downloads
+decisions:
+  - NMG style guide palette (navy 083045, gold 927128/B19045, sand F1DCAA, cool grey DBDBD3, charcoal 333334) + Aptos
+  - HWC logo NOT used as site brand (portal = Crown Prince Medical; HWC credited as source)
+  - authority band quotes CPG Section 2 rules verbatim; SASA band shows SASA dose + approved circumstances (SASA says on-call doctor must still be notified)
+  - xrefs link only when code AND name agree; mismatches left as plain text and logged (30 rows; HIGH: C100 uses M004 (Amoxicillin) for Aspirin=M005; M038 for Ipratropium=M039)
+  - mobile: dose panel first; sticky dose panel capped to viewport on desktop
+  - app shell fills viewport and scrolls internally (fits fixed-height Wix frame)
+verified_2026_12_18:
+  - local http preview, 120 routes render w/o errors, all images resolve, encrypted PDF download decrypts byte-identical
+  - desktop 1366 + phone 390 screenshots reviewed
+open:
+  - Neil: approve publish (new PUBLIC repo with encrypted docs only, like Doc Control/MSMS) + choose password + Wix page slug
+  - Wix: HTML embed iframe height + test downloads inside Wix sandbox (allow-downloads unknown)
+  - send output/CPG source issues.xlsx to HWC (poisonpermits@healthwatchclinics.com.au)
+  - CPG lists M038 Glucose 50% in TOC but no monograph; M021 Lignocaine has no dosage section (shown as consult HWC)
+  - SASA expiry dates differ (1, 10, 11 July 2027) - shown as written
