@@ -26,6 +26,7 @@ decisions:
   - red scope-of-practice banner under the header on every page, Neil's wording verbatim (Cert IV + RNs NOT authorised for IV/IO without accredited competency); also prints
   - authority band quotes CPG Section 2 rules verbatim; SASA band shows SASA dose + approved circumstances (SASA says on-call doctor must still be notified)
   - xrefs link only when code AND name agree; mismatches left as plain text and logged (30 rows; HIGH: C100 uses M004 (Amoxicillin) for Aspirin=M005; M038 for Ipratropium=M039)
+  - content corrections ONLY via CORRECTIONS list in tools/parse_cpg.py (Neil-approved, build fails if source text not found), highlighted on page with * note; 2026-12-18 C100 aspirin M004->M005
   - mobile: dose panel first; sticky dose panel capped to viewport on desktop
   - app shell fills viewport and scrolls internally (fits fixed-height Wix frame)
 verified_2026_12_18:
