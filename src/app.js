@@ -414,7 +414,8 @@ document.body.innerHTML = `<div class="shell">
   <div class="body">
     <nav class="nav" aria-label="Site"><div class="site"><img class="hwlogo" src="${D.images['hw-logo.png']}" alt="Health Watch Clinics"><b>Clinical Practice Guidelines</b><small>Crown Prince · Poison Permit #28657</small></div>
       ${NAV.map(([h, t, n]) => `<a href="${h}">${t}${n ? `<span class="n">${n}</span>` : ''}</a>`).join('')}
-      <h6>Source documents</h6><a href="#/documents">CPG 2026 · SASAs 2026–27</a></nav>
+      <h6>Source documents</h6><a href="#/documents">CPG 2026 · SASAs 2026–27</a>
+      <h6>Also for site medics</h6><a href="pccm/">Primary Clinical Care Manual</a></nav>
     <main class="main" id="main"><div class="page" id="page"></div>
       <div class="page" style="padding-top:0"><p class="disclaimer">Reference copy built ${esc(D.built)} from the Health Watch Clinics CPG 2026, SASAs 2026–27 and SOP (30 August 2026). For authorised site medics only. The signed documents held by Health Watch Clinics apply.</p></div></main>
   </div></div>`;
