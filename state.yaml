@@ -33,7 +33,7 @@ verified_2026_12_18:
   - local http preview, 120 routes render w/o errors, all images resolve, encrypted PDF download decrypts byte-identical
   - desktop 1366 + phone 390 screenshots reviewed
 open:
-  - NMG Hub CPG tile still links to GitHub Pages; could switch to Wix /hwccpg (offered to Neil 2026-12-19)
+  - DONE 2026-12-19: NMG Hub CPG tile -> Wix /hwccpg + new PCCM tile -> /rfdspccm (nmg-hub d26300a)
   - Wix: HTML embed iframe height + test downloads inside Wix sandbox (allow-downloads unknown)
   - send output/CPG source issues.xlsx to HWC (poisonpermits@healthwatchclinics.com.au)
   - CPG lists M038 Glucose 50% in TOC but no monograph; M021 Lignocaine has no dosage section (shown as consult HWC)
