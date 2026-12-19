@@ -38,3 +38,21 @@ open:
   - send output/CPG source issues.xlsx to HWC (poisonpermits@healthwatchclinics.com.au)
   - CPG lists M038 Glucose 50% in TOC but no monograph; M021 Lignocaine has no dosage section (shown as consult HWC)
   - SASA expiry dates differ (1, 10, 11 July 2027) - shown as written
+pccm:   # added 2026-12-19, LIVE https://neil-noble.github.io/hwc-cpg/pccm/ (commit 12b3ba1)
+  source: "P:\\...\\02_Healthwatch Clinics\\PCCM_full 2025.pdf -> source/PCCM/ (588 pp, A5, Qld Health + RFDS 12th ed 2025)"
+  licence: CC BY-NC-SA 4.0 - attribute, non-commercial, same licence; reproduced UNCHANGED as page images (no reflowed clinical text); footer + /about carry attribution, controlled-copy + disclaimer
+  pipeline:
+    - python tools/pccm_extract.py [--no-render]   # -> private/pccm.json + private/pccm/pages/NNN.webp (1240px q74, ~5.5 min)
+    - node tools/build_pccm.js                     # -> docs/pccm/index.html + p/<id>.bin pages + f/<id>.bin PDF
+  design:
+    - same medic password + same sessionStorage key hw-pw as CPG (unlocking one unlocks the other in the same tab)
+    - deterministic encryption (salt in private/pccm_salt.txt, IV=HMAC(content)) so rebuilds don't churn 80 MB of bins
+    - topics from PDF bookmarks (241); 3,184 built-in PDF cross-ref links + 462 URLs overlaid as clickable hotspots (dest y is bottom-up -> 1 - y/H)
+    - medicines index from drug boxes (122): schedule line / name / Form-Strength window; S3 MDI / S4 NEB handled
+    - search = page text (pymupdf) + titles + medicine names; Index/Abbreviations excluded from search hits
+    - red banner: Neil's CPG wording + added 'Reference only ... Queensland medicine authorities in this manual do not apply at Crown Prince' (Neil to confirm wording)
+    - CPG nav links to pccm/, PCCM nav links back to ../
+  verified_2026_12_19: all 241 topics + 17 chapters render; 588/588 page bins decrypt to WebP; PDF decrypts byte-identical; cross-ref jump lands on target; phone 390 no overflow; live unlock + images OK
+  open:
+    - Neil: Wix page + HTML embed for pccm (slug TBD), then verify inside the Wix frame
+    - Neil: confirm banner wording and that sharing the CPG password is OK
