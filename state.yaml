@@ -52,6 +52,8 @@ pccm:   # added 2026-12-19, LIVE https://neil-noble.github.io/hwc-cpg/pccm/ (com
     - search = page text (pymupdf) + titles + medicine names; Index/Abbreviations excluded from search hits
     - red banner: Neil's CPG wording + added 'Reference only ... Queensland medicine authorities in this manual do not apply at Crown Prince' (Neil to confirm wording)
     - CPG nav links to pccm/, PCCM nav links back to ../
+    - 2026-12-19 (Neil): prominent cross-links both ways - header button on every page (.xsite) + home-page card (.xcard); relative links (pccm/ and ../) so they work on Pages and inside a Wix iframe; switch to Wix page URLs (target _top) once slugs exist
+    - .shell grid-template-columns:minmax(0,1fr) fixes phone header overflow (both sites)
   verified_2026_12_19: all 241 topics + 17 chapters render; 588/588 page bins decrypt to WebP; PDF decrypts byte-identical; cross-ref jump lands on target; phone 390 no overflow; live unlock + images OK
   open:
     - Neil: Wix page + HTML embed for pccm (slug TBD), then verify inside the Wix frame
