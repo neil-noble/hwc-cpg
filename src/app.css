@@ -19,7 +19,7 @@ button,input,select{font:inherit;color:inherit}
 [hidden]{display:none!important}
 
 /* ---------- shell ---------- */
-.shell{display:grid;grid-template-rows:48px auto 1fr;height:100vh;height:100dvh}
+.shell{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:48px auto 1fr;height:100vh;height:100dvh}
 .scope{background:#A3201C;color:#fff;padding:8px 18px;font-size:13.5px;line-height:1.45;border-bottom:2px solid #7d1714}
 .scope strong{text-decoration:underline;text-underline-offset:2px}
 .suite{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:0 14px 0 0}
@@ -224,6 +224,20 @@ h4{font-size:14.5px;font-weight:600;margin:14px 0 4px}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:4px;font-size:14px;z-index:20}
 
 /* ---------- responsive ---------- */
+/* links between the CPG and PCCM pages */
+.suite .xsite{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;border-radius:4px;border:1px solid rgba(241,220,170,.45);color:var(--sand);text-decoration:none;font-size:13px;white-space:nowrap}
+.suite .xsite:hover{background:var(--navy-2);border-color:var(--sand);color:#fff}
+.suite .xsite .s{display:none}
+.xcard{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;margin-top:18px;background:var(--sand-2);border:1px solid #ead9ad;border-left:4px solid var(--gold-2);border-radius:var(--r);padding:14px 18px;text-decoration:none;color:var(--ink)}
+.xcard:hover{border-color:var(--gold-2)}
+.xcard .xi{width:56px;height:44px;display:grid;place-items:center;border-radius:4px;background:var(--navy);color:var(--sand);font-weight:600;font-size:14px;letter-spacing:.5px}
+.xcard b{display:block;color:var(--navy);font-size:15.5px}
+.xcard span span{font-size:13.5px;color:var(--ink-2)}
+.xcard .go{font-weight:600;color:var(--navy-3);white-space:nowrap;font-size:14px}
+@media (max-width:1100px){.suite .xsite .l{display:none}.suite .xsite .s{display:inline}}
+@media (max-width:520px){.xcard{grid-template-columns:auto 1fr}.xcard .go{grid-column:1/-1}.suite{gap:8px}.brand{flex:1 1 auto;min-width:0;overflow:hidden}.brand b{font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis}.suite .xsite{flex:none;padding:0 9px}.suite .xsite+.lock{margin-left:0}}
+@media print{.suite .xsite,.xcard{display:none!important}}
+
 @media (max-width:1080px){.medgrid{grid-template-columns:1fr}.medgrid .side{position:static;order:-1;max-height:none;overflow:visible}.quick{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
 @media (max-width:820px){
   .body{grid-template-columns:1fr}

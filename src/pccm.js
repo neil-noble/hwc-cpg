@@ -92,6 +92,7 @@ function pageHome() {
     ${ana ? `<a href="#/t/${ana.id}"><span class="k">!</span><b>Anaphylaxis flowchart</b><span>Adrenaline doses by age and weight</span></a>` : ''}
     ${crit ? `<a href="#/t/${crit.id}"><span class="k">!</span><b>Trauma notification</b><span>Criteria for interfacility transfer</span></a>` : ''}
   </div>
+  <a class="xcard" href="../"><span class="xi">CPG</span><span><b>Health Watch Clinics Clinical Practice Guidelines</b><span>The medication guidelines, SASAs and forms that apply at Crown Prince. Use these for every medicine you give.</span></span><span class="go">Open the guidelines ›</span></a>
   <h2>Chapters</h2>
   <div class="chgrid">${CHAPTERS.map(c => `<a href="#/ch/${c.id}"><span class="cn">${c.num}</span><b>${esc(c.title)}</b><span>${c.count} topic${c.count === 1 ? '' : 's'} · from p. ${esc(lab(c.start))}</span></a>`).join('')}</div>
   <div class="grid2">
@@ -303,6 +304,7 @@ document.body.innerHTML = `<div class="shell">
   <header class="suite"><button class="waffle" aria-label="Open navigation" id="menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">${[0, 7, 14].map(y => [0, 7, 14].map(x => `<rect x="${x}" y="${y}" width="4" height="4" fill="currentColor"/>`).join('')).join('')}</svg></button>
     <a class="brand" href="#/"><b>NMG Crown Prince Operations</b><span>Primary Clinical Care Manual</span></a>
     <form class="search" role="search" id="sf">${ICON_SEARCH}<input id="q" type="search" placeholder="Search the manual" aria-label="Search the manual"></form>
+    <a class="xsite" href="../" title="Open the Health Watch Clinics Clinical Practice Guidelines"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h4.5A1.5 1.5 0 0 1 8 4.5V14a1.2 1.2 0 0 0-1.2-1.2H2zM14 3H9.5A1.5 1.5 0 0 0 8 4.5V14a1.2 1.2 0 0 1 1.2-1.2H14z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="l">HWC Clinical Practice Guidelines</span><span class="s">CPG</span></a>
     <button class="lock" id="lock" title="Lock the site on this device">Lock</button></header>
   <div class="scope" role="note">Reference only. Medics are only authorised to administer medications per the Health Watch Clinics Clinical Practice Guidelines and site SASAs; the Queensland medicine authorities in this manual do not apply at Crown Prince. Medics are only authorised to perform procedures for which they have received formal training, and have been assessed and deemed competent. Do not practice outside of the scope of these guidelines or clinical scope for your qualification. Certificate IV medics &amp; registered nurses are <strong>NOT</strong> authorised to insert IV/IO cannulae unless they have the accredited competency to do so.</div>
   <div class="body">
